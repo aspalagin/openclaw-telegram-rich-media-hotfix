@@ -4,6 +4,10 @@ Portable hotfix scripts for **OpenClaw `2026.11.3` and `2026.11.1`** and the ret
 `2026.7.1-2` release. The current port embeds local media in Telegram rich
 message blocks while preserving the existing attachment fallback.
 
+## OpenClaw 2026.12.3
+
+The public rich-media kit supports OpenClaw through 2026.11.3. On the pristine 2026.12.3 npm package, the latest installer stops at the version check before writing any files. A separate port is required for 2026.12.3.
+
 ## OpenClaw 2026.11.3
 
 Use the `:11.3` commands for an installed `openclaw@2026.11.3` package:
