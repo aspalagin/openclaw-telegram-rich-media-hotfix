@@ -1,12 +1,34 @@
 # OpenClaw Telegram rich media hotfix
 
-Portable hotfix scripts for **OpenClaw `2026.11.3` and `2026.11.1`** and the retained
-`2026.7.1-2` release. The current port embeds local media in Telegram rich
-message blocks while preserving the existing attachment fallback.
+Portable scripts for OpenClaw `2026.12.10`, `2026.11.3`, `2026.11.1` and the
+legacy `2026.7.1-2` build embed local media in Telegram rich message blocks
+while preserving attachment fallback.
+
+## OpenClaw 2026.12.10
+
+Start with the exact npm build and enable `channels.telegram.richMessages`.
+The installer verifies the six target bundles before any writes. Keep the
+backup outside the package. Run the checker before restarting the gateway.
+
+```bash
+npm run dry-run:12.10 -- --package-root /path/to/openclaw
+npm run test:12.10 -- --package-root /path/to/openclaw
+npm run apply:12.10 -- --package-root /path/to/openclaw --backup-dir /path/to/backups
+npm run check:installed:12.10 -- --package-root /path/to/openclaw
+```
+
+Replies use OpenClaw's configured media access, local roots and byte limit.
+Direct sends keep the caller's media permissions and file reader. A mixed
+message embeds supported local media and sends the remaining attachments
+separately. Set `OPENCLAW_TELEGRAM_RICH_LOCAL_MEDIA=0` to disable embedding.
+
+This version works alongside [Threaded Mode v2026.12.10-1](https://github.com/aspalagin/openclaw-threaded-mode-hotfix/releases/tag/v2026.12.10-1).
+The older instructions for combining kits apply only to the versions they list.
 
 ## OpenClaw 2026.12.3
 
-The public rich-media kit supports OpenClaw through 2026.11.3. On the pristine 2026.12.3 npm package, the latest installer stops at the version check before writing any files. A separate port is required for 2026.12.3.
+This build remains unsupported. The installer stops at the version check before
+writing any files.
 
 ## OpenClaw 2026.11.3
 
@@ -80,6 +102,7 @@ legacy scripts below still target `2026.7.1-2`.
 
 | OpenClaw version | Verification |
 | --- | --- |
+| `2026.12.10` | Exact hashes, CLI and offline tests for media access, retry, cleanup, mixed delivery and repeated application. |
 | `2026.11.3` | Same pristine-artifact guards and offline behavior checks; composition checked with Threaded Mode and Guest Mode 1.5.4. |
 | `2026.11.1` | Pristine npm artifact: non-writing dry-run, checker rejects vanilla, apply/check, idempotence, version/drift guards, offline media and retry tests. |
 | `2026.7.1-2` | Original scripts and CI job retained unchanged. |

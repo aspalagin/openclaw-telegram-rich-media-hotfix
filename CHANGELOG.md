@@ -1,5 +1,11 @@
 # Changelog
 
+## v2026.12.10-1 - 2026-12-12
+
+- Add a dedicated OpenClaw 2026.12.10 installer with SHA-256 checks for six npm bundles. Retain the earlier version-specific commands.
+- Pass the configured media access policy through the reply path. Keep file access controls, byte limits and the caller's file reader on direct sends.
+- Test mixed local and remote attachments, guest exclusion, delivery cleanup, projection and repeated application in CI.
+
 ## v2026.11.3-1 - 2026-11-12
 
 - Add version-pinned apply/check commands for OpenClaw 2026.11.3, reusing the

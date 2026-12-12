@@ -78,7 +78,7 @@ delete env.OPENCLAW_TELEGRAM_RICH_LOCAL_MEDIA;
 if (source.includes("//#region hotfix: telegram-sent-media-file-ids")) {
   vm.runInContext(regionSource(source, "hotfix: telegram-sent-media-file-ids"), context);
 }
-const callback = source.match(/sendRich: async \(richMessage\) => \{([^]*?)^\t{5}}/m);
+const callback = source.match(/sendRich: async \(richMessage\) => \{([^]*?)^(?:\t{5}| {10})}/m);
 assert.ok(callback);
 const sent = [];
 let failFirst = true;
@@ -92,6 +92,9 @@ context.config = { chatId: 10, warn: (message) => logs.push(message), api: { raw
     return { acceptedParams: {}, message_id: 1 };
   },
 } } };
+// The 2026.12.10 build shortens config and prepared to e and a.
+context.e = context.config;
+context.a = context.prepared;
 vm.runInContext("var sendRich = async (richMessage) => {" + callback[1] + "\n};", context);
 const retryMedia = await resolve('<img src="/allowed/retry.png">');
 await context.sendRich(makeMessage(retryMedia.ids[0]));
@@ -109,7 +112,7 @@ assert.equal(sent.length, beforeFailure + 1, "do not retry with an empty rich me
 
 // Payload routing preserves forceDocument, non-rich and remote-only delivery.
 const adapter = sourceFor("telegram-rich-local-media-prefer-payload");
-const capability = adapter.match(/preferPayloadForMedia: (\(\{ payload, cfg, accountId, forceDocument \}\) =>[^]*?\n\t\t\}\)),/);
+const capability = adapter.match(/preferPayloadForMedia: (\(\{ payload, cfg, accountId, forceDocument \}\) =>[^]*?\n(?:\t\t| {4})\}\)),/);
 assert.ok(capability);
 context.resolveSendableOutboundReplyParts = (payload) => ({ mediaUrls: payload.mediaUrls ?? [] });
 context.resolveTelegramRichMessages = ({ cfg }) => cfg.rich === true;

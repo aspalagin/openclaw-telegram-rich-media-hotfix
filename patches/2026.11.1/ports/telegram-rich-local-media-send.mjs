@@ -279,10 +279,16 @@ const REGISTRY_ID_AFTER = "\tconst id = `ocm${hotfixTelegramRichMediaRandomUUID(
 const CRYPTO_IMPORT = 'import { createHash, randomUUID as hotfixTelegramRichMediaRandomUUID } from "node:crypto";';
 function secureRegistryIds(source) {
   if (source.includes(REGISTRY_ID_AFTER)) return source;
-  let next = replaceOnce(source,
+  const next = replaceOnce(source,
     'import { createHash } from "node:crypto";', CRYPTO_IMPORT,
     "rich local media: randomUUID import");
-  next = replaceOnce(next, "let telegramRichLocalMediaCounter = 0;\n", "",
+  return secureRegistryCounter(next);
+}
+export function localMediaHelper() {
+  return secureRegistryCounter(HELPER);
+}
+function secureRegistryCounter(source) {
+  const next = replaceOnce(source, "let telegramRichLocalMediaCounter = 0;\n", "",
     "rich local media: remove predictable registry counter");
   return replaceOnce(next, REGISTRY_ID_BEFORE, REGISTRY_ID_AFTER,
     "rich local media: unguessable registry IDs");
