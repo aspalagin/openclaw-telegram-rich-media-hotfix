@@ -1,8 +1,8 @@
 {
   "name": "openclaw-telegram-rich-media-hotfix",
-  "version": "2026.12.10-1",
+  "version": "2026.12.15-1",
   "private": false,
-  "description": "Local media in Telegram rich messages for OpenClaw 2026.12.10, 2026.11.3 and 2026.11.1, with legacy 2026.7.1-2 scripts.",
+  "description": "Local media in Telegram rich messages for OpenClaw 2026.12.15, 2026.12.10, 2026.11.3 and 2026.11.1, with legacy 2026.7.1-2 scripts.",
   "type": "module",
   "homepage": "https://github.com/aspalagin/openclaw-telegram-rich-media-hotfix#readme",
   "repository": {
@@ -34,7 +34,10 @@
     "dry-run:12.10": "node scripts/apply-2026-12-10.mjs --dry-run",
     "apply:12.10": "node scripts/apply-2026-12-10.mjs",
     "check:installed:12.10": "node scripts/check-2026-12-10.mjs",
-    "test:12.10": "node scripts/test-2026-12-10.mjs"
+    "test:12.10": "node scripts/test-2026-12-10.mjs",
+    "dry-run:12.15": "node scripts/apply-2026-12-15.mjs --dry-run",
+    "apply:12.15": "node scripts/apply-2026-12-15.mjs",
+    "check:installed:12.15": "node scripts/check-2026-12-15.mjs"
   },
   "license": "MIT"
 }

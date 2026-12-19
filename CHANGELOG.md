@@ -1,5 +1,12 @@
 # Changelog
 
+## v2026.12.15-1 - 2026-12-20
+
+- Add version-specific dry-run, apply and installed-check commands for OpenClaw 2026.12.15. Keep the earlier entry points.
+- Adapt the Telegram sender and reply routing to the new npm bundles. Retain the 20-item media budget, access controls, local attachment fallback and registry cleanup.
+- Pin six stock files with SHA-256 and recognize installed edits by exact reversal and replay in memory.
+- Static review only. No installation, runtime or cross-kit tests were run for this port.
+
 ## v2026.12.10-1 - 2026-12-12
 
 - Add a dedicated OpenClaw 2026.12.10 installer with SHA-256 checks for six npm bundles. Retain the earlier version-specific commands.

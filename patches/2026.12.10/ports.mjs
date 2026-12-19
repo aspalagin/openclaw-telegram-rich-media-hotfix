@@ -23,7 +23,7 @@ export function patchCore(source) {
 
 // sendRich runs inside the existing prepared sender. Every attempt still
 // passes through request(), which controls dispatch and authorization.
-const sendRich = `sendRich: async (richMessage) => {
+export const sendRich = `sendRich: async (richMessage) => {
             const config = e, prepared = a;
             const rawParams = prepared.requestParams();
             const markup = rawParams.reply_markup ? { reply_markup: rawParams.reply_markup } : {};
@@ -81,7 +81,7 @@ export function patchSend(source) {
 }
 
 // Partition once so only the final part advances prompt context.
-const partition = String.raw`
+export const partition = String.raw`
   const localCandidates = e.baseOpts.cfg && t && e.baseOpts.forceDocument !== true && s.trim()
     && n.audioAsVoice !== true && n.videoAsNote !== true && (process.env.OPENCLAW_TELEGRAM_RICH_LOCAL_MEDIA ?? "1").trim() !== "0"
     ? c.filter((url) => /^(?:file:\/\/|\/(?!\/)|~\/)/.test(url.trim())) : [];
@@ -100,8 +100,7 @@ const partition = String.raw`
   }
 `;
 
-export function patchAdapter(source) {
-  const capability = String.raw`preferPayloadForMedia: ({ payload, cfg, accountId, forceDocument }) => Boolean(cfg)
+export const capability = String.raw`preferPayloadForMedia: ({ payload, cfg, accountId, forceDocument }) => Boolean(cfg)
     && forceDocument !== true && payload?.audioAsVoice !== true && payload?.videoAsNote !== true
     && (process.env.OPENCLAW_TELEGRAM_RICH_LOCAL_MEDIA ?? "1").trim() !== "0"
     && typeof payload?.text === "string" && payload.text.trim().length > 0
@@ -109,6 +108,8 @@ export function patchAdapter(source) {
     && resolveTelegramRichMessages({
       cfg, accountId
     }),`;
+
+export function patchAdapter(source) {
   const anchor = "shouldSuppressLocalPayloadPrompt:e.shouldSuppressLocalPayloadPrompt,";
   const next = replaceOnce(source, anchor, capability + anchor, "Telegram payload capability");
   const send = "return await e.send(e.to,s,{...m,...p,";
@@ -117,7 +118,7 @@ export function patchAdapter(source) {
 
 // Use the upstream delivery path's configured access, loader, roots and byte limit.
 // Keep markup on the first part and report only the attachments actually consumed.
-const embed = `
+export const embed = `
   let embedded;
   if (e.richMessages === true && !e.guestQueryId && !e.forceDocument && !s.audioAsVoice && !s.videoAsNote && l.text.trim()) {
     const resolved = await resolveTelegramRichLocalMedia(l.text, {

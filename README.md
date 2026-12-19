@@ -1,8 +1,32 @@
 # OpenClaw Telegram rich media hotfix
 
-Portable scripts for OpenClaw `2026.12.10`, `2026.11.3`, `2026.11.1` and the
+Portable scripts for OpenClaw `2026.12.15`, `2026.12.10`, `2026.11.3`, `2026.11.1` and the
 legacy `2026.7.1-2` build embed local media in Telegram rich message blocks
 while preserving attachment fallback.
+
+## OpenClaw 2026.12.15
+
+This port has had **static review only**. Use an isolated copy of the exact
+`openclaw@2026.12.15` npm package, enable `channels.telegram.richMessages`
+and keep backups outside the package. Do not assume compatibility with
+other patches that change the same files. In particular, do not combine this
+kit with Guest Mode for 2026.12.15: both patch Telegram send and delivery.
+
+```bash
+npm run dry-run:12.15 -- --package-root /path/to/openclaw
+npm run apply:12.15 -- --package-root /path/to/openclaw --backup-dir /path/to/backups
+npm run check:installed:12.15 -- --package-root /path/to/openclaw
+```
+
+The installer pins six stock bundles by SHA-256. To recognize an installed
+patch it reverses the edits in memory, checks the stock hash and requires
+an exact match after replay. Restore the backed-up `dist/` files to roll back.
+
+Rich replies and direct sends use the existing file access policy and size
+limits. Local photos, video and audio can be embedded; unsupported attachments
+stay separate. Explicit HTML and plain text modes do not embed local files.
+The rich media budget is 20 per message. Set
+`OPENCLAW_TELEGRAM_RICH_LOCAL_MEDIA=0` to disable local embedding.
 
 ## OpenClaw 2026.12.10
 
@@ -102,6 +126,7 @@ legacy scripts below still target `2026.7.1-2`.
 
 | OpenClaw version | Verification |
 | --- | --- |
+| `2026.12.15` | Static review only. Installation, runtime behavior and composition with other kits are unverified. |
 | `2026.12.10` | Exact hashes, CLI and offline tests for media access, retry, cleanup, mixed delivery and repeated application. |
 | `2026.11.3` | Same pristine-artifact guards and offline behavior checks; composition checked with Threaded Mode and Guest Mode 1.5.4. |
 | `2026.11.1` | Pristine npm artifact: non-writing dry-run, checker rejects vanilla, apply/check, idempotence, version/drift guards, offline media and retry tests. |
