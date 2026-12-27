@@ -1,5 +1,12 @@
 # Changelog
 
+## v2026.12.21-1 - 2026-12-27
+
+- Add version-specific dry-run, apply and installed-check commands for OpenClaw 2026.12.21. Keep the earlier entry points.
+- Carry the 2026.12.15 edits over to the renamed npm bundles and follow the renamed local bindings in the Telegram sender. The patch logic is unchanged.
+- Pin the six stock files with SHA-256 and recognize installed edits by exact reversal and replay in memory, as on 2026.12.15.
+- Exercise the pristine npm package in CI: non-writing dry-run, checker rejects vanilla, apply, check and repeated application. No runtime or cross-kit tests were run for this port.
+
 ## v2026.12.15-1 - 2026-12-20
 
 - Add version-specific dry-run, apply and installed-check commands for OpenClaw 2026.12.15. Keep the earlier entry points.

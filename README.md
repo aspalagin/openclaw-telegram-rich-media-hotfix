@@ -1,8 +1,31 @@
 # OpenClaw Telegram rich media hotfix
 
-Portable scripts for OpenClaw `2026.12.15`, `2026.12.10`, `2026.11.3`, `2026.11.1` and the
+Portable scripts for OpenClaw `2026.12.21`, `2026.12.15`, `2026.12.10`, `2026.11.3`, `2026.11.1` and the
 legacy `2026.7.1-2` build embed local media in Telegram rich message blocks
 while preserving attachment fallback.
+
+## OpenClaw 2026.12.21
+
+This port carries the 2026.12.15 edits over to the 2026.12.21 bundles without
+changing their logic. Use the exact `openclaw@2026.12.21` npm package, enable
+`channels.telegram.richMessages` and keep backups outside the package.
+
+```bash
+npm run dry-run:12.21 -- --package-root /path/to/openclaw
+npm run apply:12.21 -- --package-root /path/to/openclaw --backup-dir /path/to/backups
+npm run check:installed:12.21 -- --package-root /path/to/openclaw
+```
+
+The installer pins the six stock bundles of this build by SHA-256 and
+recognizes an installed patch the same way as on 2026.12.15. Restore the
+backed-up `dist/` files to roll back. The notes in the 2026.12.15 section on
+file access, size limits, text modes, the 20-item media budget and
+`OPENCLAW_TELEGRAM_RICH_LOCAL_MEDIA=0` apply unchanged.
+
+Dry-run, apply, the installed check and a repeated apply were run on the
+pristine npm package. The gateway, live Telegram delivery and composition
+with other kits were not tested. Do not assume compatibility with other
+patches that change the same files.
 
 ## OpenClaw 2026.12.15
 
@@ -126,6 +149,7 @@ legacy scripts below still target `2026.7.1-2`.
 
 | OpenClaw version | Verification |
 | --- | --- |
+| `2026.12.21` | Exact hashes; checker rejects vanilla, non-writing dry-run, apply/check and repeated application on the pristine npm artifact, also in CI. Runtime behavior and composition with other kits are unverified. |
 | `2026.12.15` | Static review only. Installation, runtime behavior and composition with other kits are unverified. |
 | `2026.12.10` | Exact hashes, CLI and offline tests for media access, retry, cleanup, mixed delivery and repeated application. |
 | `2026.11.3` | Same pristine-artifact guards and offline behavior checks; composition checked with Threaded Mode and Guest Mode 1.5.4. |
