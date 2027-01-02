@@ -1,5 +1,10 @@
 # Changelog
 
+## v2026.12.27-1 - 2027-01-02
+
+- Support OpenClaw 2026.12.27 with six pinned npm bundles and the existing 2026.12.21 edits.
+- Exercise local and remote media, file access, attachment fallback, plain text, retry and cleanup offline. Check dry-run, apply, verification and repeat application on the npm package.
+
 ## v2026.12.21-1 - 2026-12-27
 
 - Add version-specific dry-run, apply and installed-check commands for OpenClaw 2026.12.21. Keep the earlier entry points.

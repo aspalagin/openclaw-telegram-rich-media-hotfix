@@ -29,7 +29,7 @@ export function resolvePackageRoot(options) {
 }
 
 export function assertVersion(root, version = expectedVersion) {
-  if (!["2026.11.1", "2026.11.3", "2026.12.10", "2026.12.15", "2026.12.21"].includes(version)) throw new Error(`unsupported hotfix version ${version}`);
+  if (!["2026.11.1", "2026.11.3", "2026.12.10", "2026.12.15", "2026.12.21", "2026.12.27"].includes(version)) throw new Error(`unsupported hotfix version ${version}`);
   const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
   if (pkg.name !== "openclaw" || pkg.version !== version) {
     throw new Error(`unsupported package ${pkg.name}@${pkg.version}; expected openclaw@${version}`);
@@ -44,7 +44,7 @@ export function checkSyntax(source, label) {
 
 export async function prepare(root, checkOnly = false, version = expectedVersion) {
   assertVersion(root, version);
-  if (["2026.12.10", "2026.12.15", "2026.12.21"].includes(version)) {
+  if (["2026.12.10", "2026.12.15", "2026.12.21", "2026.12.27"].includes(version)) {
     const { prepareRich } = await import(`../patches/${version}/plan.mjs`);
     return prepareRich(root, checkOnly, checkSyntax);
   }
