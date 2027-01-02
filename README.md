@@ -1,8 +1,28 @@
 # OpenClaw Telegram rich media hotfix
 
-Portable scripts for OpenClaw `2026.12.21`, `2026.12.15`, `2026.12.10`, `2026.11.3`, `2026.11.1` and the
+Portable scripts for OpenClaw `2026.12.27`, `2026.12.21`, `2026.12.15`, `2026.12.10`, `2026.11.3`, `2026.11.1` and the
 legacy `2026.7.1-2` build embed local media in Telegram rich message blocks
 while preserving attachment fallback.
+
+## OpenClaw 2026.12.27
+
+This port uses the same local media rules as 2026.12.21. It pins the six new
+npm bundles and verifies each edit by reversing and replaying it in memory.
+Enable `channels.telegram.richMessages`. Plain text, forced documents and
+unsupported files keep their normal attachment path. Set
+`OPENCLAW_TELEGRAM_RICH_LOCAL_MEDIA=0` to disable local embedding.
+
+Use the exact `openclaw@2026.12.27` npm package. Keep backups outside it.
+Guest Mode modifies shared files. Test that kit on a separate clean copy.
+
+```bash
+npm run dry-run:12.27 -- --package-root /path/to/openclaw
+npm run test:12.27 -- --package-root /path/to/openclaw
+npm run apply:12.27 -- --package-root /path/to/openclaw --backup-dir /path/to/backups
+npm run check:installed:12.27 -- --package-root /path/to/openclaw
+```
+
+Restore the backed-up files to their original paths under `dist/` to roll back.
 
 ## OpenClaw 2026.12.21
 
